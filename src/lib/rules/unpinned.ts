@@ -191,7 +191,7 @@ function judgePython(spec: string): PinState {
   }
   const m = /^([A-Za-z0-9._-]+)(?:\[[^\]]*\])?\s*(.*)$/.exec(spec);
   const constraint = m?.[2]?.trim() ?? "";
-  if (constraint === "") {
+  if (constraint === "" || constraint.startsWith("@")) {
     const at = spec.indexOf("@");
     if (at !== -1) {
       const version = spec.slice(at + 1);
