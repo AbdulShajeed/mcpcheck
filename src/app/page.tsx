@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 
 const CHECKS = [
@@ -68,6 +69,20 @@ export default function Home() {
             access. MCPCheck reads a config and explains each risk in plain
             English, server by server.
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/check"
+              className="inline-flex items-center justify-center rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+            >
+              Check a config
+            </Link>
+            <a
+              href="#checks"
+              className="inline-flex items-center justify-center rounded-full border border-zinc-300 px-5 py-3 text-sm font-medium text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
+            >
+              See what it checks
+            </a>
+          </div>
           <p className="mt-6 max-w-2xl rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-4 text-sm text-zinc-700 dark:text-zinc-300">
             Everything runs in your browser. The config you check is never
             uploaded or stored on a server, and MCPCheck never starts or
@@ -121,9 +136,15 @@ export default function Home() {
             Status
           </h2>
           <p className="mt-4 max-w-2xl text-zinc-600 dark:text-zinc-400">
-            MCPCheck is being built step by step. The config parser and the
-            first checks are landing now; the interactive checker comes in a
-            later step.
+            All six security checks and the browser-only{" "}
+            <Link
+              href="/check"
+              className="font-medium text-indigo-600 underline underline-offset-4 hover:text-indigo-500 dark:text-indigo-400"
+            >
+              /check workbench
+            </Link>{" "}
+            are live. Hardened config export and Markdown audit reports come
+            next.
           </p>
         </section>
       </main>

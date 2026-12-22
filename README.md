@@ -7,16 +7,27 @@ or `.vscode/mcp.json`) and it explains, server by server, what looks risky.
 Everything runs in your browser. Configs are never uploaded or stored on a
 server, and MCPCheck never starts or connects to an MCP server.
 
+## Workbench (`/check`)
+
+Open `/check` to audit configs interactively in your browser:
+
+- Paste raw JSON, upload a `.json` file, or drag and drop a config file.
+- Load labelled risky and clean examples for Cursor, Claude Desktop, and VS Code.
+- View the detected config format, server count, overall risk badge, and severity
+  filter pills (`All`, `High`, `Medium`, `Low`).
+- Inspect per-server audit cards with finding locations, masked evidence, and
+  suggested fixes.
+
 ## What it checks
 
 | Check | What it flags | Status |
 |-------|---------------|--------|
 | Hardcoded secrets | API keys, tokens and passwords written directly into `env`, `headers` or `args`, instead of a `${ENV_VAR}` placeholder | Done |
 | Unpinned package runners | `npx`, `uvx`, `bunx`, `pnpm dlx` and similar commands that run a package without a fixed version | Done |
-| Shell wrappers | Servers started through `sh -c`, `bash -c` or `cmd /c` | Planned |
-| Broad filesystem access | Filesystem servers pointed at `/` or a home folder | Planned |
-| Plain HTTP remote servers | Remote servers reached over `http://` | Planned |
-| Dangerous environment variables | `NODE_OPTIONS`, `LD_PRELOAD` and similar | Planned |
+| Shell wrappers | Servers started through `sh -c`, `bash -c` or `cmd /c` | Done |
+| Broad filesystem access | Filesystem servers pointed at `/` or a home folder | Done |
+| Plain HTTP remote servers | Remote servers reached over `http://` | Done |
+| Dangerous environment variables | `NODE_OPTIONS`, `LD_PRELOAD` and similar | Done |
 
 ## Config formats
 
