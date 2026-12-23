@@ -30,13 +30,6 @@ export function HardenedConfigPanel({ configText, format }: HardenedConfigPanelP
   const [style, setStyle] = useState<PlaceholderStyle>(() => defaultStyleFor(format));
   const [copied, setCopied] = useState<CopyTarget>(null);
 
-  // Pick the placeholder syntax that matches the detected format whenever a new config is loaded.
-  const [lastFormat, setLastFormat] = useState(format);
-  if (format !== lastFormat) {
-    setLastFormat(format);
-    setStyle(defaultStyleFor(format));
-  }
-
   const hardened = useMemo(() => hardenConfigText(configText, { style }), [configText, style]);
 
   useEffect(() => {

@@ -8,6 +8,9 @@ import {
   type SeverityFilter,
 } from "@/components/audit-summary";
 import { ConfigInput } from "@/components/config-input";
+import { HardenedConfigPanel } from "@/components/hardened-config-panel";
+import { ReportExportPanel } from "@/components/report-export-panel";
+import { hardenConfigText } from "@/lib/harden/config";
 import { ServerAuditCard } from "@/components/server-audit-card";
 
 export function CheckWorkbench() {
@@ -37,6 +40,12 @@ export function CheckWorkbench() {
     setActiveExampleId(null);
     setSeverityFilter("all");
   }
+
+  const hardened = useMemo(() => {
+    if (auditResult === null || !auditResult.ok) return null;
+    const result = hardenConfigText(configText);
+    return result.ok ? result.result : null;
+  }, [auditResult, configText]);
 
   const hasParseError = auditResult !== null && !auditResult.ok;
 
@@ -106,6 +115,17 @@ export function CheckWorkbench() {
               ))}
             </section>
           )}
+
+          <HardenedConfigPanel
+            key={auditResult.report.format}
+            configText={configText}
+            format={auditResult.report.format}
+          />
+
+          <ReportExportPanel
+            report={auditResult.report}
+            replacements={hardened?.replacements ?? []}
+          />
         </div>
       )}
     </div>

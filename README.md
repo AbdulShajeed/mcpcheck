@@ -17,6 +17,18 @@ Open `/check` to audit configs interactively in your browser:
   filter pills (`All`, `High`, `Medium`, `Low`).
 - Inspect per-server audit cards with finding locations, masked evidence, and
   suggested fixes.
+- Generate a hardened copy of the config where hardcoded secrets in `env`,
+  `headers`, `args` and URL credentials are replaced by `${ENV_VAR}`
+  placeholders, or `${env:VAR}` for VS Code. Switch between the two placeholder
+  styles, copy or download the hardened `.json`, and copy an `.env.example`
+  list of the variable names to fill in locally.
+- Preview, copy or download a Markdown audit report with the overall risk,
+  severity counts, warnings, per-server findings with masked evidence, and the
+  suggested environment variable names.
+
+Hardening and report export also run entirely in your browser. The hardened
+config and the report only contain placeholder and variable names, never the
+original secret values.
 
 ## What it checks
 
