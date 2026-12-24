@@ -81,5 +81,5 @@ export function formatSeverityRange(severities: readonly Severity[]): string {
   const names = severities.map((s) => s[0].toUpperCase() + s.slice(1));
   if (names.length <= 1) return names[0] ?? "";
   if (names.length === 2) return `${names[0]} to ${names[1].toLowerCase()}`;
-  return `${names.slice(0, -1).join(", ")} or ${names[names.length - 1].toLowerCase()}`;
+  return `${names[0]}, ${names.slice(1, -1).map((n) => n.toLowerCase()).join(", ")} or ${names[names.length - 1].toLowerCase()}`;
 }
