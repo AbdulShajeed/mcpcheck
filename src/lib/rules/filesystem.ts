@@ -16,7 +16,12 @@ function normalizePath(value: string): string {
   // file:///C:/... and file:///home/... URLs
   const fileUrl = /^file:\/\/(.*)$/i.exec(p);
   if (fileUrl) {
-    p = decodeURIComponent(fileUrl[1]);
+    // A stray "%" makes decodeURIComponent throw; keep the raw text in that case.
+    try {
+      p = decodeURIComponent(fileUrl[1]);
+    } catch {
+      p = fileUrl[1];
+    }
     if (/^\/[A-Za-z]:/.test(p)) p = p.slice(1);
   }
   p = p.replace(/\\/g, "/");

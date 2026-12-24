@@ -137,3 +137,33 @@ describe("hardcoded secrets: safe placeholders and ordinary values", () => {
     expect(detectHardcodedSecrets(result.config.servers[0])).toHaveLength(1);
   });
 });
+
+describe("harmless names that contain KEY, TOKEN or AUTH", () => {
+  it.each([
+    "PRIMARY_KEY",
+    "FOREIGN_KEY",
+    "SORT_KEY",
+    "PARTITION_KEY",
+    "CACHE_KEY",
+    "HOTKEY",
+    "SSH_KEY_PATH",
+    "TLS_KEY_FILE",
+    "MAX_TOKENS_COUNT",
+    "TOKEN_LIMIT",
+    "AUTH_TYPE",
+    "AUTH_METHOD",
+  ])("does not flag %s with an ordinary value", (name) => {
+    expect(locations({ command: "node", env: { [name]: "created-at-desc" } })).toEqual([]);
+  });
+
+  it("still flags a real token shape even under a harmless name", () => {
+    expect(
+      locations({ command: "node", env: { CACHE_KEY: "ghp_" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8" } }),
+    ).toHaveLength(1);
+  });
+
+  it("still flags secret-sounding names", () => {
+    expect(locations({ command: "node", env: { API_TOKEN: "fixed-token-value" } })).toHaveLength(1);
+    expect(locations({ command: "node", env: { AUTH_HEADER_SECRET: "fixed-secret-value" } })).toHaveLength(1);
+  });
+});

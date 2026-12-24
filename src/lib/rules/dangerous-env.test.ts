@@ -155,3 +155,24 @@ describe("dangerous environment variables: safe cases", () => {
     expect(detectDangerousEnv(result.config.servers[0])).toHaveLength(1);
   });
 });
+
+describe("certificate file placeholders", () => {
+  it.each(["{{CUSTOM_CA_FILE}}", "%CUSTOM_CA_FILE%", "${CUSTOM_CA_FILE}"])(
+    "does not flag NODE_EXTRA_CA_CERTS=%s",
+    (value) => {
+      const result = parseMcpConfig(
+        JSON.stringify({ mcpServers: { s: { command: "node", env: { NODE_EXTRA_CA_CERTS: value } } } }),
+      );
+      if (!result.ok) throw new Error(result.error);
+      expect(detectDangerousEnv(result.config.servers[0])).toEqual([]);
+    },
+  );
+
+  it("still flags a fixed certificate path", () => {
+    const result = parseMcpConfig(
+      JSON.stringify({ mcpServers: { s: { command: "node", env: { SSL_CERT_FILE: "/opt/corp/ca.pem" } } } }),
+    );
+    if (!result.ok) throw new Error(result.error);
+    expect(detectDangerousEnv(result.config.servers[0])).toHaveLength(1);
+  });
+});

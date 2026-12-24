@@ -172,3 +172,12 @@ describe("remote URLs: safe cases", () => {
     expect(detectInsecureRemoteUrls(result.config.servers[0])).toHaveLength(1);
   });
 });
+
+describe("URL placeholders", () => {
+  it.each(["%MCP_SERVER_URL%", "{{MCP_SERVER_URL}}", "${MCP_SERVER_URL}", "$MCP_SERVER_URL"])(
+    "skips %s instead of reporting an invalid URL",
+    (url) => {
+      expect(findings({ url })).toEqual([]);
+    },
+  );
+});

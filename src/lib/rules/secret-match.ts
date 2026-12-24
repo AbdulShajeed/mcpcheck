@@ -40,7 +40,8 @@ export const SECRET_NAME =
   /(?:^|[_\-.])(?:api[_-]?key|apikey|key|token|secret|passw(?:or)?d|passwd|pwd|auth|authorization|credential|credentials|private[_-]?key|access[_-]?key|client[_-]?secret)(?:$|[_\-.])/i;
 
 // Names that end in KEY/TOKEN but hold something harmless.
-export const HARMLESS_NAME = /(?:^|[_\-.])(?:public|publishable|key[_-]?id|keyboard|monkey)(?:$|[_\-.])/i;
+export const HARMLESS_NAME =
+  /(?:^|[_\-.])(?:public|publishable|key[_-]?id|keyboard|monkey|donkey|hotkey|primary[_-]?key|foreign[_-]?key|sort[_-]?key|partition[_-]?key|cache[_-]?key|key[_-]?(?:file|path)|token[_-]?(?:count|limit|length|expiry|ttl)|auth[_-]?(?:type|method|mode))(?:$|[_\-.])/i;
 
 export const SECRET_FLAGS =
   /^--?(?:api[_-]?key|apikey|token|access[_-]?token|auth[_-]?token|secret|password|passwd|auth|key)$/i;

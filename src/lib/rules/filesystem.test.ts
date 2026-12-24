@@ -169,3 +169,21 @@ describe("broad filesystem: safe cases", () => {
     expect(detectBroadFilesystem(result.config.servers[0])).toHaveLength(1);
   });
 });
+
+describe("malformed file:// URLs", () => {
+  it.each(["file:///home/me/100%/", "file:///C:/data/%E0%A4%A", "file://%"])(
+    "does not throw on %s",
+    (value) => {
+      expect(() => findings({ command: "srv", args: [value] })).not.toThrow();
+      expect(() => findings({ command: "srv", cwd: value })).not.toThrow();
+    },
+  );
+
+  it("still flags a malformed file URL that points at a sensitive folder", () => {
+    expect(findings({ command: "srv", args: ["file:///home/me/.ssh/100%"] })).toHaveLength(1);
+  });
+
+  it("still decodes percent-encoded file URLs", () => {
+    expect(severities({ command: "srv", args: ["file:///home/me/%2Essh"] })).toEqual([["high", "args[0]"]]);
+  });
+});

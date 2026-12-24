@@ -1,4 +1,5 @@
 import type { NormalizedServer } from "@/lib/config/parse";
+import { isPlaceholderValue } from "./placeholder";
 import type { Finding, Severity } from "./types";
 
 interface EnvSpot {
@@ -13,10 +14,6 @@ interface EnvMatch {
 }
 
 const TRUTHY_OFF = new Set(["0", "false", "no", "off"]);
-
-function isPlaceholder(value: string): boolean {
-  return /^\$\{[^}]+\}$|^\$[A-Za-z_]\w*$|^%[A-Za-z_]\w*%$/.test(value.trim());
-}
 
 function judge(name: string, value: string): EnvMatch | null {
   const upper = name.toUpperCase();
@@ -105,7 +102,7 @@ function judge(name: string, value: string): EnvMatch | null {
     };
   }
 
-  if ((upper === "NODE_EXTRA_CA_CERTS" || upper === "SSL_CERT_FILE") && v !== "" && !isPlaceholder(v)) {
+  if ((upper === "NODE_EXTRA_CA_CERTS" || upper === "SSL_CERT_FILE") && v !== "" && !isPlaceholderValue(v)) {
     return {
       severity: "low",
       message: `${name} adds or replaces trusted certificate authorities. Check that the certificate file is one you trust.`,

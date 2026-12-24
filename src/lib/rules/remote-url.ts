@@ -1,4 +1,5 @@
 import type { NormalizedServer } from "@/lib/config/parse";
+import { isPlaceholderValue } from "./placeholder";
 import type { Finding, Severity } from "./types";
 
 interface UrlSpot {
@@ -10,10 +11,6 @@ const URL_LIKE = /^([a-z][a-z0-9+.-]*):\/\/(.*)$/i;
 
 // Schemes that are fine for a remote MCP server when used with TLS, or locally.
 const WEB_SCHEMES = new Set(["http", "https", "ws", "wss"]);
-
-function isPlaceholder(value: string): boolean {
-  return /^\$\{[^}]+\}$|^\$[A-Za-z_]\w*$|^\{\{[^}]+\}\}$/.test(value.trim());
-}
 
 /** True for localhost, loopback, and the "all interfaces" address on this machine. */
 export function isLocalHost(hostname: string): boolean {
@@ -86,7 +83,7 @@ function collectSpots(server: NormalizedServer): UrlSpot[] {
 function checkUrl(server: NormalizedServer, spot: UrlSpot): Finding[] {
   const findings: Finding[] = [];
   const raw = spot.value;
-  if (isPlaceholder(raw)) return findings;
+  if (isPlaceholderValue(raw)) return findings;
   const where = spot.location === "url" ? "The server URL" : spot.location;
 
   if (raw.startsWith("//")) {
