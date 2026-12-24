@@ -15,6 +15,12 @@ export function SiteHeader() {
         >
           Check a config
         </Link>
+        <Link
+          href="/rules"
+          className="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-100"
+        >
+          Rules
+        </Link>
         <a
           href={REPO}
           className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
