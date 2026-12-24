@@ -117,8 +117,15 @@ export default function Home() {
             >
               /check workbench
             </Link>{" "}
-            are live. Hardened config export and Markdown audit reports come
-            next.
+            are live, along with hardened config export and Markdown audit
+            reports. Browse every rule on the{" "}
+            <Link
+              href="/rules"
+              className="font-medium text-indigo-600 underline underline-offset-4 hover:text-indigo-500 dark:text-indigo-400"
+            >
+              /rules reference page
+            </Link>
+            .
           </p>
         </section>
       </main>
