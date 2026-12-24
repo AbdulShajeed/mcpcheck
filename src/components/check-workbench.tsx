@@ -17,6 +17,8 @@ export function CheckWorkbench() {
   const [configText, setConfigText] = useState("");
   const [activeExampleId, setActiveExampleId] = useState<string | null>(null);
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
+  // What the user last did, so the live region can announce clearing distinctly.
+  const [lastAction, setLastAction] = useState<"edit" | "example" | "clear">("edit");
 
   const trimmed = configText.trim();
   const auditResult = useMemo(() => {
@@ -25,17 +27,20 @@ export function CheckWorkbench() {
   }, [configText, trimmed]);
 
   function handleChange(next: string) {
+    setLastAction("edit");
     setConfigText(next);
     setActiveExampleId(null);
   }
 
   function handleSelectExample(example: ExampleConfig) {
+    setLastAction("example");
     setConfigText(example.config);
     setActiveExampleId(example.id);
     setSeverityFilter("all");
   }
 
   function handleClear() {
+    setLastAction("clear");
     setConfigText("");
     setActiveExampleId(null);
     setSeverityFilter("all");
@@ -49,8 +54,36 @@ export function CheckWorkbench() {
 
   const hasParseError = auditResult !== null && !auditResult.ok;
 
+  const announcement = useMemo(() => {
+    if (auditResult === null) {
+      return lastAction === "clear"
+        ? "Config cleared. Paste or drop a config to run a new audit."
+        : "";
+    }
+    if (!auditResult.ok) return "Could not parse the MCP config. " + auditResult.error;
+    const { report } = auditResult;
+    const servers = report.servers.length + (report.servers.length === 1 ? " server" : " servers");
+    const findings =
+      report.findings.length === 0
+        ? "no findings"
+        : report.findings.length +
+          (report.findings.length === 1 ? " finding" : " findings") +
+          " (" +
+          report.counts.high +
+          " high, " +
+          report.counts.medium +
+          " medium, " +
+          report.counts.low +
+          " low)";
+    const risk = report.risk === "none" ? "no risk" : report.risk + " risk";
+    return "Audit complete: " + servers + ", " + findings + ", overall " + risk + ".";
+  }, [auditResult, lastAction]);
+
   return (
     <div className="space-y-6">
+      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcement}
+      </p>
       <ConfigInput
         value={configText}
         onChange={handleChange}
@@ -105,7 +138,10 @@ export function CheckWorkbench() {
               This config has no server entries to audit.
             </section>
           ) : (
-            <section aria-label="Per-server audit results" className="space-y-4">
+            <section aria-labelledby="server-results-heading" className="space-y-4">
+              <h2 id="server-results-heading" className="sr-only">
+                Per-server audit results
+              </h2>
               {auditResult.report.servers.map((serverAudit) => (
                 <ServerAuditCard
                   key={serverAudit.name}

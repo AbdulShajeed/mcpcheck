@@ -41,6 +41,20 @@ export function AuditSummary({
   const totalFindings = report.findings.length;
   const serverCount = report.servers.length;
 
+  const visibleCount =
+    activeSeverity === "all" ? totalFindings : report.counts[activeSeverity];
+
+  const filterAnnouncement =
+    activeSeverity === "all"
+      ? "Showing all " + totalFindings + (totalFindings === 1 ? " finding." : " findings.")
+      : "Showing " +
+        visibleCount +
+        " " +
+        activeSeverity +
+        "-severity " +
+        (visibleCount === 1 ? "finding" : "findings") +
+        ".";
+
   const filters: { id: SeverityFilter; label: string; count: number }[] = [
     { id: "all", label: "All", count: totalFindings },
     { id: "high", label: "High", count: report.counts.high },
@@ -97,6 +111,12 @@ export function AuditSummary({
                 key={filter.id}
                 type="button"
                 aria-pressed={active}
+                aria-label={
+                  (filter.id === "all" ? "Show all findings" : "Show only " + filter.id + "-severity findings") +
+                  ", " +
+                  filter.count +
+                  (filter.count === 1 ? " finding" : " findings")
+                }
                 onClick={() => onSeverityChange(filter.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                   active
@@ -104,8 +124,9 @@ export function AuditSummary({
                     : "border-zinc-300 bg-white/80 text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
                 }`}
               >
-                <span>{filter.label}</span>
+                <span aria-hidden="true">{filter.label}</span>
                 <span
+                  aria-hidden="true"
                   className={`rounded-full px-1.5 py-0.5 text-[11px] tabular-nums ${
                     active
                       ? "bg-white/20 text-white"
@@ -119,6 +140,10 @@ export function AuditSummary({
           })}
         </div>
       </div>
+
+      <p aria-live="polite" aria-atomic="true" className="sr-only">
+        {filterAnnouncement}
+      </p>
 
       {report.warnings.length > 0 && (
         <div
