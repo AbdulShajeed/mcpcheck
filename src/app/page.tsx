@@ -1,32 +1,6 @@
 import Link from "next/link";
+import { RULE_METADATA, RULE_METADATA_IDS } from "@/lib/rules/metadata";
 import { SiteHeader } from "@/components/site-header";
-
-const CHECKS = [
-  {
-    title: "Hardcoded secrets",
-    body: "API keys and tokens pasted straight into env, headers or command arguments end up in git, screenshots and shared snippets.",
-  },
-  {
-    title: "Unpinned package runners",
-    body: "Commands like npx -y some-server, uvx or bunx without a fixed version run whatever the registry serves at that moment.",
-  },
-  {
-    title: "Shell wrappers",
-    body: "Servers started through sh -c, bash -c or cmd /c can hide extra commands inside one string.",
-  },
-  {
-    title: "Broad filesystem access",
-    body: "A filesystem server pointed at / or your home folder can read and change far more than the project needs.",
-  },
-  {
-    title: "Plain HTTP remote servers",
-    body: "A remote MCP server on http:// sends your requests, and any token in them, without encryption.",
-  },
-  {
-    title: "Dangerous environment variables",
-    body: "Values like NODE_OPTIONS or LD_PRELOAD can load extra code into the server process when it starts.",
-  },
-];
 
 const FORMATS = [
   {
@@ -95,14 +69,14 @@ export default function Home() {
             What MCPCheck looks for
           </h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CHECKS.map((c) => (
+            {RULE_METADATA_IDS.map((id) => RULE_METADATA[id]).map((c) => (
               <li
-                key={c.title}
+                key={c.id}
                 className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800"
               >
                 <h3 className="font-semibold">{c.title}</h3>
                 <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                  {c.body}
+                  {c.summary}
                 </p>
               </li>
             ))}

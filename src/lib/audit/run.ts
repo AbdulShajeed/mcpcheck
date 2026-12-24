@@ -4,6 +4,7 @@ import {
   type NormalizedServer,
   type ParseErrorCode,
 } from "@/lib/config/parse";
+import { RULE_METADATA } from "@/lib/rules/metadata";
 import { detectDangerousEnv } from "@/lib/rules/dangerous-env";
 import { detectBroadFilesystem } from "@/lib/rules/filesystem";
 import { detectInsecureRemoteUrls } from "@/lib/rules/remote-url";
@@ -27,14 +28,14 @@ export interface RuleInfo {
   run: Rule;
 }
 
-/** Every check MCPCheck runs, in the order findings are listed within a severity. */
+/** Every check MCPCheck runs, in the order findings are listed within a severity. Titles come from the shared rule metadata. */
 export const RULES: readonly RuleInfo[] = [
-  { id: "hardcoded-secret", title: "Hardcoded secrets", run: detectHardcodedSecrets },
-  { id: "unpinned-package", title: "Unpinned package runners", run: detectUnpinnedPackages },
-  { id: "shell-wrapper", title: "Shell wrappers", run: detectShellWrappers },
-  { id: "broad-filesystem", title: "Broad filesystem access", run: detectBroadFilesystem },
-  { id: "insecure-remote-url", title: "Insecure remote URLs", run: detectInsecureRemoteUrls },
-  { id: "dangerous-env", title: "Dangerous environment variables", run: detectDangerousEnv },
+  { id: "hardcoded-secret", title: RULE_METADATA["hardcoded-secret"].title, run: detectHardcodedSecrets },
+  { id: "unpinned-package", title: RULE_METADATA["unpinned-package"].title, run: detectUnpinnedPackages },
+  { id: "shell-wrapper", title: RULE_METADATA["shell-wrapper"].title, run: detectShellWrappers },
+  { id: "broad-filesystem", title: RULE_METADATA["broad-filesystem"].title, run: detectBroadFilesystem },
+  { id: "insecure-remote-url", title: RULE_METADATA["insecure-remote-url"].title, run: detectInsecureRemoteUrls },
+  { id: "dangerous-env", title: RULE_METADATA["dangerous-env"].title, run: detectDangerousEnv },
 ];
 
 const SEVERITY_ORDER: Record<Severity, number> = { high: 0, medium: 1, low: 2 };

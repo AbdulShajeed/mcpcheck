@@ -1,26 +1,7 @@
-import { RULES } from "@/lib/audit/run";
-import type { RuleId, ServerAudit } from "@/lib/rules/types";
+import { RULE_METADATA } from "@/lib/rules/metadata";
+import type { ServerAudit } from "@/lib/rules/types";
 import type { SeverityFilter } from "@/components/audit-summary";
 import { SeverityBadge } from "@/components/severity-badge";
-
-const RULE_TITLES: Record<RuleId, string> = Object.fromEntries(
-  RULES.map((r) => [r.id, r.title]),
-) as Record<RuleId, string>;
-
-const FIX_GUIDANCE: Record<RuleId, string> = {
-  "hardcoded-secret":
-    "Move the secret to your environment or secret manager and reference it with a ${ENV_VAR} placeholder instead of pasting it into the config.",
-  "unpinned-package":
-    "Pin the package to an exact version (for example package@1.2.3) so a registry update cannot silently change what runs.",
-  "shell-wrapper":
-    "Invoke the server binary directly with command and args instead of wrapping it in sh -c, bash -c or cmd /c.",
-  "broad-filesystem":
-    "Restrict the path to the specific project folder the server needs rather than granting access to /, ~ or a sensitive directory.",
-  "insecure-remote-url":
-    "Use an https:// endpoint and avoid embedding credentials directly in the URL.",
-  "dangerous-env":
-    "Remove loader/runtime injection variables such as NODE_OPTIONS, LD_PRELOAD, DYLD_INSERT_LIBRARIES or NODE_TLS_REJECT_UNAUTHORIZED=0.",
-};
 
 function describeServerTarget(audit: ServerAudit): string | null {
   const { server } = audit;
@@ -113,7 +94,7 @@ export function ServerAuditCard({
               <div className="flex flex-wrap items-center gap-2">
                 <SeverityBadge level={finding.severity} />
                 <span className="text-sm font-semibold">
-                  {RULE_TITLES[finding.rule]}
+                  {RULE_METADATA[finding.rule].title}
                 </span>
                 <code className="rounded bg-zinc-200/70 px-1.5 py-0.5 font-mono text-xs text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">
                   {finding.location}
@@ -139,7 +120,7 @@ export function ServerAuditCard({
                 <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                   Suggested fix:{" "}
                 </span>
-                {FIX_GUIDANCE[finding.rule]}
+                {RULE_METADATA[finding.rule].fix}
               </p>
             </li>
           ))}
